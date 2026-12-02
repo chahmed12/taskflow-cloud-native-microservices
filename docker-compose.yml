@@ -1,0 +1,74 @@
+services:
+  user-service:
+    build:
+      context: ./services/user-service
+    container_name: user-service
+    environment:
+      SERVICE_NAME: user-service
+      DB_PATH: /data/user.db
+      LOG_LEVEL: INFO
+    volumes:
+      - user-data:/data
+    expose:
+      - "8001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - microservices-net
+
+  task-service:
+    build:
+      context: ./services/task-service
+    container_name: task-service
+    environment:
+      SERVICE_NAME: task-service
+      DB_PATH: /data/task.db
+      LOG_LEVEL: INFO
+    volumes:
+      - task-data:/data
+    expose:
+      - "8002"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - microservices-net
+
+  api-gateway:
+    image: nginx:1.27-alpine
+    container_name: api-gateway
+    depends_on:
+      user-service:
+        condition: service_healthy
+      task-service:
+        condition: service_healthy
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - microservices-net
+
+volumes:
+  user-data:
+  task-data:
+
+networks:
+  microservices-net:
+    driver: bridge
