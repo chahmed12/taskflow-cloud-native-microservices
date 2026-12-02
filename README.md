@@ -75,6 +75,7 @@ docker compose down -v
 │   ├── administration-cible.md
 │   ├── avancement-detaille.md
 │   ├── presentation.md
+│   ├── guide-interview.md
 │   ├── TaskFlow-ADR-Plan.pdf
 │   └── adr/
 │       ├── README.md
@@ -101,6 +102,8 @@ docker compose down -v
 - **Plan complet** : roadmap P0–P9, backlog, risques, jalons. Voir `docs/plan-projet.md`.
 - **ADRs** : 22 décisions d’architecture (001–022). Voir `docs/adr/README.md`.
 - **Administration cible** : matrice ADM cible, runbooks, SLO. Voir `docs/administration-cible.md`.
+- **Guide d’entretien** : définitions + questions/réponses logiques, techniques et mises en situation. Voir `docs/guide-interview.md`.
+- **Mémoire assistant** : consignes permanentes (définir les notions, fournir Q/R d’entretien). Voir `AGENTS.md`.
 - **PDF consolidé** : but final + plan + ADRs. Voir `docs/TaskFlow-ADR-Plan.pdf`.
 - **Détail d’exécution** : étapes réalisées, commandes, justification, limites. Voir `docs/avancement-detaille.md`.
 
